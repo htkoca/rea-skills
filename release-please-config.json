@@ -72,6 +72,25 @@
         },
         {
           "type": "json",
+          "path": "plugins/rea/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/rea/mcp.json",
+          "jsonpath": "$.mcpServers.rea.args[1]"
+        },
+        {
+          "type": "json",
+          "path": "plugins/rea/.mcp.json",
+          "jsonpath": "$.mcpServers.rea.args[1]"
+        },
+        {
+          "type": "generic",
+          "path": "plugins/rea/skills/reverse-engineer-anything/SKILL.md"
+        },
+        {
+          "type": "json",
           "path": ".claude-plugin/marketplace.json",
           "jsonpath": "$.plugins[0].source.version"
         },

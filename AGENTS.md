@@ -71,6 +71,11 @@ Coordinate expensive checks across agents. If a test unexpectedly consumes heavy
 
 `docs/public/product-catalog.json`, `docs/verification/managed-conformance-*.json`, and `skills/` are ignored outputs. Edit source contracts and `.agents/skills/reverse-engineer-anything/`, then regenerate as needed. Never commit binaries, provider project documents, credentials, `dist/`, `node_modules/`, or local planning artifacts.
 
+Run `npm run cursor-plugin:generate` after changes to the authored skill or plugin
+release metadata. It refreshes the committed Cursor skills and the Git package at
+`plugins/rea` for Grok and Hermes. Run `npm run cursor-plugin:generate -- --check`
+to verify them.
+
 ## Tool and Test Changes
 
 For tool design, follow [docs/development/tool-design.md](docs/development/tool-design.md): start from the analyst question, reuse existing contracts, preserve caller choices, and return useful evidence inline. Admission limits, which refuse or stop work, must follow real format, protocol, authority, or resource constraints; delivery budgets size inline output for the consumer, never refuse, and keep the complete result retrievable. Account for representation expansion before allocation; derive completeness from examined coverage.

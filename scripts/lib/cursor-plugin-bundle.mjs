@@ -146,9 +146,13 @@ const pinnedSkillText = (content, packageName, packageVersion) => {
 };
 
 /** Copy the authored skill into the Marketplace plugin tree, or fail when it drifted. */
-export const syncCursorPluginSkill = async ({ root, check }) => {
+export const syncCursorPluginSkill = async ({
+  root,
+  check,
+  outputSkills = CURSOR_PLUGIN_SKILLS,
+}) => {
   const sourceRoot = join(root, AUTHORED_SKILL_DIRECTORY);
-  const outputRoot = join(root, CURSOR_PLUGIN_SKILLS, CURSOR_PLUGIN_SKILL);
+  const outputRoot = join(root, outputSkills, CURSOR_PLUGIN_SKILL);
   const packageJson = JSON.parse(
     await readFile(join(root, "package.json"), "utf8"),
   );

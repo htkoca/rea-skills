@@ -70,6 +70,29 @@ other agents that support local MCP servers can use
 [installation guide](docs/getting-started/installation.md) also covers updates
 and troubleshooting.
 
+## REA Skills marketplace
+
+Add this fork's GitHub URL to install REA on [a supported Node.js version](https://rea.tools/get-started/#install-node).
+Codex displays the marketplace as **REA Skills**. The marketplace and plugin IDs are both `rea` in Codex and Claude Code.
+
+```sh
+codex plugin marketplace add https://github.com/htkoca/rea-skills.git --ref main
+codex plugin add rea@rea
+
+claude plugin marketplace add https://github.com/htkoca/rea-skills.git
+claude plugin install rea@rea --scope user
+
+grok plugin marketplace add https://github.com/htkoca/rea-skills.git
+grok plugin install 'https://github.com/htkoca/rea-skills.git#plugins/rea'
+
+hermes plugins install 'https://github.com/htkoca/rea-skills.git#plugins/rea' --no-enable
+hermes plugins enable rea
+```
+
+Codex and Claude Code install the pinned npm release listed in the catalog.
+Grok and Hermes use the Git package under `plugins/rea` and launch the same
+pinned server. In Hermes, run the install and enable commands in each profile that needs REA.
+
 ## Showcases
 
 Each example starts with one question to an agent. Read the case study to see

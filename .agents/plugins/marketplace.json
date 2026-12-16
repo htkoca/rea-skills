@@ -1,7 +1,7 @@
 {
   "name": "rea",
   "interface": {
-    "displayName": "REA"
+    "displayName": "REA Skills"
   },
   "plugins": [
     {
