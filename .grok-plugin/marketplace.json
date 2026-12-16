@@ -1,0 +1,15 @@
+{
+  "name": "rea",
+  "description": "REA Skills",
+  "owner": {
+    "name": "htkoca",
+    "url": "https://github.com/htkoca"
+  },
+  "plugins": [
+    {
+      "name": "rea",
+      "description": "The REA skill and local analysis server.",
+      "source": "./plugins/rea"
+    }
+  ]
+}
