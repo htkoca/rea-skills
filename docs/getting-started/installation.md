@@ -2262,7 +2262,7 @@ Ghidra/JDK installation; neither is inferred from startup alone.
 
 ## Agent plugins and marketplaces
 
-REA's npm package is the shared Claude Code and Codex plugin artifact. It
+REA's npm package includes standalone Claude Code and Codex plugin manifests. It
 contains `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, and the
 canonical generated `skills/` tree. Both manifests select `./skills` and run a plain Node bootstrap pinned to
 that exact package version. The client must have a supported standalone `node`
@@ -2273,22 +2273,16 @@ the same process, preserving stdio and REA's provider/worker cleanup. It does
 not start another package runner or download a different runtime. The existing release skill
 generator also pins CLI recovery commands to the same version.
 
-The repository's single-plugin marketplaces are declared in
-`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json`.
-Both select an exact `rea-agents` npm version instead of mutable source-checkout
-contents. Release Please updates their selectors alongside the plugin manifests.
-Claude Code and Codex do not need plugin-only publication or generated skill
-files committed to Git. The Cursor Marketplace plugin is the exception in
-[Cursor Marketplace](#cursor-marketplace): its skill copy is committed because
-that install is a Git checkout.
+This fork's Claude Code and Codex marketplaces install the Git package under
+`plugins/rea`. The package contains the generated skill, and the client launches
+the pinned MCP runtime through `npx`. Release Please updates the package's
+plugin manifests and runtime pins with each release.
 The qualified release archive contains a runtime-only manifest and
 `npm-shrinkwrap.json` plus bundled runtime dependencies, including PTY packages
 for each supported OS and CPU; development dependencies and development-only overrides
-stay in the source manifest and lockfile. Both clients receive this same archive.
+stay in the source manifest and lockfile.
 
-This distribution becomes installable after the first qualified npm release
-containing these plugin manifests. Earlier published packages are not changed
-by this source proposal. For local source development, run `npm ci && npm run build:cached` to generate
+For local source development, run `npm ci && npm run build:cached` to generate
 the runtime and packaged skill before loading the repository as a plugin.
 A source plugin uses the locally built runtime and generated skill; rebuild after
 source changes. Missing builds and mismatched version pins fail with an actionable
@@ -2299,14 +2293,14 @@ Windows source workflows that need native controls still require the
 In Claude Code:
 
 ```text
-/plugin marketplace add morluto/rea
+/plugin marketplace add https://github.com/htkoca/rea-skills.git
 /plugin install rea@rea
 ```
 
 In Codex CLI, add the marketplace and install REA:
 
 ```bash
-codex plugin marketplace add morluto/rea
+codex plugin marketplace add https://github.com/htkoca/rea-skills.git
 codex plugin add rea@rea
 ```
 

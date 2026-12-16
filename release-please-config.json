@@ -91,13 +91,18 @@
         },
         {
           "type": "json",
-          "path": ".claude-plugin/marketplace.json",
-          "jsonpath": "$.plugins[0].source.version"
+          "path": "plugins/rea/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": ".agents/plugins/marketplace.json",
-          "jsonpath": "$.plugins[0].source.version"
+          "path": "plugins/rea/.codex-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/rea/.codex-plugin/mcp.json",
+          "jsonpath": "$.mcpServers.rea.args[1]"
         }
       ]
     }

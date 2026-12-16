@@ -449,9 +449,8 @@ The synchronization must include `.release-please-manifest.json`,
 `server.json`, the Claude Code and Codex plugin manifests
 (`.claude-plugin/plugin.json` and `.codex-plugin/plugin.json`), the Codex
 server declaration (`.codex-plugin/mcp.json`), the Cursor Marketplace manifest
-(`.cursor-plugin/plugin.json`) and server pin (`mcp.json`), both
-marketplaces (`.claude-plugin/marketplace.json` and
-`.agents/plugins/marketplace.json`), the GitHub Actions example
+(`.cursor-plugin/plugin.json`) and server pin (`mcp.json`), the portable
+plugin manifests and runtime pins under `plugins/rea`, the GitHub Actions example
 (`examples/github-actions/rea-analysis.yml`), and the versioned documentation
 examples. Run `npm run docs:generate`, `npm run docs:check`, and the release configuration
 tests against the combined tree. After the merge, verify that the released

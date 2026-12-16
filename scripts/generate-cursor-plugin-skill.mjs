@@ -11,7 +11,7 @@ await syncCursorPluginSkill({ root, check });
 await syncCursorPluginSkill({ root, check, outputSkills: "plugins/rea/skills" });
 
 const portableRoot = join(root, "plugins/rea");
-if (!check) await mkdir(portableRoot, { recursive: true });
+const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
 const cursorManifest = JSON.parse(
   await readFile(join(root, ".cursor-plugin/plugin.json"), "utf8"),
@@ -23,20 +23,46 @@ const portableMcp = {
   $schema: "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   mcpServers: { rea: { type: "stdio", ...sourceMcp.mcpServers.rea } },
 };
-const mcp = `${JSON.stringify(portableMcp, null, 2)}\n`;
+const mcp = json(portableMcp);
 const manifest = {
   $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   ...cursorManifest,
 };
+const compatibilityManifest = {
+  ...cursorManifest,
+  skills: "./skills",
+  mcpServers: "./.mcp.json",
+};
+const codex = JSON.parse(
+  await readFile(join(root, ".codex-plugin/plugin.json"), "utf8"),
+);
+delete codex.interface.composerIcon;
+delete codex.interface.logo;
+const codexMcp = JSON.parse(
+  await readFile(join(root, ".codex-plugin/mcp.json"), "utf8"),
+);
+const codexServer = {
+  ...codexMcp.mcpServers.rea,
+  ...sourceMcp.mcpServers.rea,
+};
 const files = {
-  "plugin.json": `${JSON.stringify(manifest, null, 2)}\n`,
+  "plugin.json": json(manifest),
   "mcp.json": mcp,
   ".mcp.json": mcp,
+  ".claude-plugin/plugin.json": json(compatibilityManifest),
+  ".codex-plugin/plugin.json": json({
+    ...compatibilityManifest,
+    mcpServers: "./.codex-plugin/mcp.json",
+    interface: codex.interface,
+  }),
+  ".codex-plugin/mcp.json": json({ mcpServers: { rea: codexServer } }),
   LICENSE: await readFile(join(root, "LICENSE"), "utf8"),
 };
 for (const [name, source] of Object.entries(files)) {
+  const path = join(portableRoot, name);
+  if (!check) await mkdir(dirname(path), { recursive: true });
   await ensureGeneratedFile({
-    path: join(portableRoot, name),
+    path,
     source,
     check,
     generateCommand: "node scripts/generate-cursor-plugin-skill.mjs",

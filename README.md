@@ -89,9 +89,9 @@ hermes plugins install 'https://github.com/htkoca/rea-skills.git#plugins/rea' --
 hermes plugins enable rea
 ```
 
-Codex and Claude Code install the pinned npm release listed in the catalog.
-Grok and Hermes use the Git package under `plugins/rea` and launch the same
-pinned server. In Hermes, run the install and enable commands in each profile that needs REA.
+All four harnesses install the plugin from this repository's `plugins/rea` folder.
+The plugin runs the pinned `rea-agents` MCP server via `npx` when the client
+starts it. In Hermes, run the install and enable commands in each profile that needs REA.
 
 ## Showcases
 

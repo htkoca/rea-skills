@@ -73,7 +73,7 @@ Coordinate expensive checks across agents. If a test unexpectedly consumes heavy
 
 Run `npm run cursor-plugin:generate` after changes to the authored skill or plugin
 release metadata. It refreshes the committed Cursor skills and the Git package at
-`plugins/rea` for Grok and Hermes. Run `npm run cursor-plugin:generate -- --check`
+`plugins/rea` for Codex, Claude Code, Grok, and Hermes. Run `npm run cursor-plugin:generate -- --check`
 to verify them.
 
 ## Tool and Test Changes

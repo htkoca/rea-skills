@@ -88,7 +88,7 @@ describe("release configuration", () => {
 });
 
 describe("plugin manifests", () => {
-  it("distributes both plugins with generated canonical skills from the exact npm release", async () => {
+  it("keeps the bundled manifests and points both Git catalogs to the portable plugin", async () => {
     const pkg = (await readJson("package.json")) as {
       version: string;
       files: string[];
@@ -105,20 +105,19 @@ describe("plugin manifests", () => {
     );
     for (const path of pluginManifests)
       expect(await readJson(path)).toMatchObject({ skills: "./skills" });
-    for (const path of [
-      ".claude-plugin/marketplace.json",
-      ".agents/plugins/marketplace.json",
-    ])
-      expect(await readJson(path)).toMatchObject({
-        plugins: [
-          {
-            source: {
-              source: "npm",
-              package: "rea-agents",
-              version: pkg.version,
-            },
-          },
-        ],
+    expect(await readJson(".claude-plugin/marketplace.json")).toMatchObject({
+      plugins: [{ name: "rea", source: "./plugins/rea" }],
+    });
+    expect(await readJson(".agents/plugins/marketplace.json")).toMatchObject({
+      plugins: [
+        { name: "rea", source: { source: "local", path: "./plugins/rea" } },
+      ],
+    });
+    for (const path of pluginManifests)
+      expect(await readJson(`plugins/rea/${path}`)).toMatchObject({
+        name: "rea",
+        version: pkg.version,
+        skills: "./skills",
       });
   });
 
@@ -320,21 +319,18 @@ it("advances the version exposed in metadata, installation examples, and plugin 
       },
     },
   });
-  for (const path of [
-    ".claude-plugin/marketplace.json",
-    ".agents/plugins/marketplace.json",
-  ])
-    expect(updatedJson(path)).toMatchObject({
-      plugins: [
-        {
-          source: {
-            source: "npm",
-            package: "rea-agents",
-            version: nextVersion,
-          },
-        },
-      ],
+  for (const path of pluginManifests)
+    expect(updatedJson(`plugins/rea/${path}`)).toMatchObject({
+      version: nextVersion,
     });
+  expect(updatedJson(`plugins/rea/${pluginServerConfig}`)).toMatchObject({
+    mcpServers: {
+      rea: {
+        command: "npx",
+        args: ["-y", `rea-agents@${nextVersion}`, "mcp"],
+      },
+    },
+  });
 });
 
 describe("plugin release pins", () => {
