@@ -106,16 +106,18 @@ describe("plugin manifests", () => {
     for (const path of pluginManifests)
       expect(await readJson(path)).toMatchObject({ skills: "./skills" });
     expect(await readJson(".claude-plugin/marketplace.json")).toMatchObject({
-      plugins: [{ name: "rea", source: "./plugins/rea" }],
+      name: "rea-skills",
+      plugins: [{ name: "rea-skills", source: "./plugins/rea" }],
     });
     expect(await readJson(".agents/plugins/marketplace.json")).toMatchObject({
+      name: "rea-skills",
       plugins: [
-        { name: "rea", source: { source: "local", path: "./plugins/rea" } },
+        { name: "rea-skills", source: { source: "local", path: "./plugins/rea" } },
       ],
     });
     for (const path of pluginManifests)
       expect(await readJson(`plugins/rea/${path}`)).toMatchObject({
-        name: "rea",
+        name: "rea-skills",
         version: pkg.version,
         skills: "./skills",
       });

@@ -2294,14 +2294,14 @@ In Claude Code:
 
 ```text
 /plugin marketplace add https://github.com/htkoca/rea-skills.git
-/plugin install rea@rea
+/plugin install rea-skills@rea-skills
 ```
 
 In Codex CLI, add the marketplace and install REA:
 
 ```bash
 codex plugin marketplace add https://github.com/htkoca/rea-skills.git
-codex plugin add rea@rea
+codex plugin add rea-skills@rea-skills
 ```
 
 Each release updates both manifest versions and their pinned server version
@@ -2380,7 +2380,6 @@ A Marketplace install gives you:
 
 - the `reverse-engineer-anything` skill and its references
 - an `rea` MCP server launched with `npx -y rea-agents@<pinned version> mcp`
-  (Cursor shows it as `plugin-rea-rea`)
 - the shared plugin logo at `assets/rea-plugin.png`
 
 It does not install analysis engines, put `rea` on `PATH`, or write

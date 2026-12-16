@@ -73,20 +73,20 @@ and troubleshooting.
 ## REA Skills marketplace
 
 Add this fork's GitHub URL to install REA on [a supported Node.js version](https://rea.tools/get-started/#install-node).
-The marketplace and plugin are branded **REA Skills**. Their install IDs are both `rea` in Codex and Claude Code.
+The marketplace and plugin are branded **REA Skills**. Their install IDs are both `rea-skills` in Codex and Claude Code.
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/rea-skills.git --ref main
-codex plugin add rea@rea
+codex plugin add rea-skills@rea-skills
 
 claude plugin marketplace add https://github.com/htkoca/rea-skills.git
-claude plugin install rea@rea --scope user
+claude plugin install rea-skills@rea-skills --scope user
 
 grok plugin marketplace add https://github.com/htkoca/rea-skills.git
 grok plugin install 'https://github.com/htkoca/rea-skills.git#plugins/rea'
 
 hermes plugins install 'https://github.com/htkoca/rea-skills.git#plugins/rea' --no-enable
-hermes plugins enable rea
+hermes plugins enable rea-skills
 ```
 
 All four harnesses install the plugin from this repository's `plugins/rea` folder.

@@ -1,5 +1,5 @@
 {
-  "name": "rea",
+  "name": "rea-skills",
   "description": "REA Skills",
   "owner": {
     "name": "htkoca",
@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "rea",
+      "name": "rea-skills",
       "description": "REA Skills provides reverse engineering guidance and a local analysis server.",
       "source": "./plugins/rea"
     }

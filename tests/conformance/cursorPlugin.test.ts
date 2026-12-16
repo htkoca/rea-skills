@@ -99,7 +99,7 @@ describe("Cursor Marketplace plugin", () => {
   it("reports each drifted manifest field without accepting a partial server", () => {
     const aligned = {
       manifest: {
-        name: "rea",
+        name: "rea-skills",
         version: "6.8.0",
         description: "Reverse engineer anything",
         author: { name: "morluto" },

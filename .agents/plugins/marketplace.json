@@ -1,11 +1,11 @@
 {
-  "name": "rea",
+  "name": "rea-skills",
   "interface": {
     "displayName": "REA Skills"
   },
   "plugins": [
     {
-      "name": "rea",
+      "name": "rea-skills",
       "source": {
         "source": "local",
         "path": "./plugins/rea"

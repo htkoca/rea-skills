@@ -89,7 +89,7 @@ export const cursorPluginBundleIssues = ({
 }) => {
   const issues = [];
   const add = (field) => issues.push({ field });
-  if (manifest?.name !== "rea") add("name");
+  if (manifest?.name !== "rea-skills") add("name");
   if (manifest?.version !== packageVersion) add("version");
   if (!isNonemptyString(manifest?.description)) add("description");
   if (!isNonemptyString(manifest?.author?.name)) add("author.name");

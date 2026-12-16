@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "rea",
+  "name": "rea-skills",
   "version": "7.0.0",
   "description": "REA Skills. Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {

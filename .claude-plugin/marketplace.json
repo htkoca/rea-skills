@@ -1,6 +1,6 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "rea",
+  "name": "rea-skills",
   "description": "REA Skills",
   "owner": {
     "name": "morluto",
@@ -8,7 +8,7 @@
   },
   "plugins": [
     {
-      "name": "rea",
+      "name": "rea-skills",
       "displayName": "REA Skills",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "source": "./plugins/rea",
