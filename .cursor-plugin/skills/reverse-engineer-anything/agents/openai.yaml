@@ -1,0 +1,3 @@
+interface:
+  display_name: "Reverse Engineer Anything"
+  short_description: "Analyze shipped software with REA"

@@ -74,6 +74,7 @@ and troubleshooting.
 
 Add this fork's GitHub URL to install REA on [a supported Node.js version](https://rea.tools/get-started/#install-node).
 The marketplace and plugin are branded **REA Skills**. Their install IDs are both `rea-skills` in Codex and Claude Code.
+The bundled skill is **Reverse Engineer Anything** (`reverse-engineer-anything`).
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/rea-skills.git --ref main

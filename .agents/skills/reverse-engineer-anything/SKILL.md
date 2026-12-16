@@ -5,7 +5,7 @@ metadata:
   version: "64"
 ---
 
-# REA
+# Reverse Engineer Anything
 
 Use REA when a claim depends on a shipped binary or package, decompilation,
 requested runtime evidence, or comparison with
