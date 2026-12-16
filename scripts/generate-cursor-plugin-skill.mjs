@@ -24,10 +24,6 @@ const portableMcp = {
   mcpServers: { rea: { type: "stdio", ...sourceMcp.mcpServers.rea } },
 };
 const mcp = json(portableMcp);
-const manifest = {
-  $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  ...cursorManifest,
-};
 const compatibilityManifest = {
   ...cursorManifest,
   skills: "./skills",
@@ -38,6 +34,12 @@ const codex = JSON.parse(
 );
 delete codex.interface.composerIcon;
 delete codex.interface.logo;
+const manifest = {
+  $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  ...cursorManifest,
+  description: `${codex.interface.displayName}. ${cursorManifest.description}`,
+  extensions: { "com.openai": { interface: codex.interface } },
+};
 const codexMcp = JSON.parse(
   await readFile(join(root, ".codex-plugin/mcp.json"), "utf8"),
 );
@@ -49,7 +51,10 @@ const files = {
   "plugin.json": json(manifest),
   "mcp.json": mcp,
   ".mcp.json": mcp,
-  ".claude-plugin/plugin.json": json(compatibilityManifest),
+  ".claude-plugin/plugin.json": json({
+    ...compatibilityManifest,
+    displayName: codex.interface.displayName,
+  }),
   ".codex-plugin/plugin.json": json({
     ...compatibilityManifest,
     mcpServers: "./.codex-plugin/mcp.json",

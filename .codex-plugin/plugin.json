@@ -18,7 +18,7 @@
   "skills": "./skills",
   "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
-    "displayName": "REA",
+    "displayName": "REA Skills",
     "shortDescription": "Reverse engineer anything",
     "longDescription": "Reverse engineer anything with agents, from app behavior down to native binaries.",
     "developerName": "morluto",

@@ -16,5 +16,6 @@
     "mcp-server"
   ],
   "skills": "./skills",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "displayName": "REA Skills"
 }

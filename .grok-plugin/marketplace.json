@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "rea",
-      "description": "The REA skill and local analysis server.",
+      "description": "REA Skills provides reverse engineering guidance and a local analysis server.",
       "source": "./plugins/rea"
     }
   ]

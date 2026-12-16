@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rea",
   "version": "7.0.0",
-  "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+  "description": "REA Skills. Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {
     "name": "morluto",
     "url": "https://github.com/morluto"
@@ -15,5 +15,27 @@
     "binary-analysis",
     "decompiler",
     "mcp-server"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "REA Skills",
+        "shortDescription": "Reverse engineer anything",
+        "longDescription": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+        "developerName": "morluto",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://rea.tools/",
+        "defaultPrompt": [
+          "Use REA to explain how this binary implements a feature.",
+          "Use REA to compare two versions of this application.",
+          "Use REA to recover the sources from this JavaScript bundle."
+        ]
+      }
+    }
+  }
 }
