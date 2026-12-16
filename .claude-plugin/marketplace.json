@@ -9,6 +9,10 @@
   "plugins": [
     {
       "name": "rea-skills",
+      "author": {
+        "name": "Tony Ko and Morluto",
+        "url": "https://github.com/htkoca/rea-skills"
+      },
       "displayName": "REA Skills",
       "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
       "source": "./plugins/rea",

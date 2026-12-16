@@ -3,8 +3,8 @@
   "version": "7.0.0",
   "description": "Reverse engineer anything with agents, from app behavior down to native binaries.",
   "author": {
-    "name": "morluto",
-    "url": "https://github.com/morluto"
+    "name": "Tony Ko and Morluto",
+    "url": "https://github.com/htkoca/rea-skills"
   },
   "homepage": "https://rea.tools/",
   "repository": "https://github.com/morluto/rea",

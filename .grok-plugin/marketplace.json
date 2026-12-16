@@ -8,6 +8,10 @@
   "plugins": [
     {
       "name": "rea-skills",
+      "author": {
+        "name": "Tony Ko and Morluto",
+        "url": "https://github.com/htkoca/rea-skills"
+      },
       "description": "REA Skills provides reverse engineering guidance and a local analysis server.",
       "source": "./plugins/rea"
     }
